@@ -8,10 +8,8 @@ import org.example.banking_core.domain.type.AccountType;
 import org.example.banking_core.domain.type.CurrencyType;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.Instant;
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
@@ -46,12 +44,12 @@ public class FinancialAccount {
             length = 20)
     String accountNumber;
 
-    @ManyToOne(targetEntity = Owner.class, optional = false)
+    @ManyToOne(targetEntity = Client.class, optional = false)
     @JoinColumn(
             name = "owner_id",
             nullable = false,
             foreignKey = @ForeignKey(name = "fk_financial_accounts_owner"))
-    Owner owner;
+    Client client;
 
     @Column(name = "account_type", nullable = false)
     @Enumerated(EnumType.STRING)

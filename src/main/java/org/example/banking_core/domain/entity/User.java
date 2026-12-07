@@ -16,7 +16,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "users", uniqueConstraints = {
-        @UniqueConstraint(name = "uk_users_username",
+        @UniqueConstraint(name = "unq_users_username",
                 columnNames = "username")
 }, check = {
         @CheckConstraint(name = "chk_user_type_username", constraint = "(user_type = 'SERVICE' AND username LIKE 'SRV_%') OR (user_type = 'HUMAN' AND username NOT LIKE 'SRV_%'))"),
