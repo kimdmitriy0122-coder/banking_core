@@ -32,7 +32,6 @@ import java.util.UUID;
 @Getter
 @Setter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-//@EntityListeners(AuditingEntityListener.class)
 public class FinancialAccount {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
