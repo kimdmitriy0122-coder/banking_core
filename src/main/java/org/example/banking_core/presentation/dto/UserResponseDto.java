@@ -5,7 +5,9 @@ import org.example.banking_core.domain.type.UserType;
 
 import java.time.Instant;
 
-public record UserResponseDto(String username,
+public record UserResponseDto(
+
+        String username,
                               String firstName,
                               String lastName,
                               String email,
