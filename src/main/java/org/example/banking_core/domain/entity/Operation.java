@@ -21,13 +21,13 @@ import java.util.UUID;
         check = {
                 @CheckConstraint(
                         name = "chk_idempotency_key_spaces",
-                        constraint = "idempotency_key != [[:space:]]"),
+                        constraint = "idempotency_key !~ [[:space:]]"),
                 @CheckConstraint(
                         name = "chk_idempotency_key_length",
-                        constraint = "LENGTH(idempotency_key) = 20"),
-                @CheckConstraint(
-                        name = "chk_completed_at_last_date",
-                        constraint = "completed_at >= created_at AND completed_at >= updated_at")
+                        constraint = "LENGTH(idempotency_key) = 20")
+//                @CheckConstraint(
+//                        name = "chk_completed_at_last_date",
+//                        constraint = "completed_at >= created_at AND completed_at >= updated_at")
         }
 )
 @Getter
@@ -65,6 +65,4 @@ public class Operation {
     @Column(name = "updated_at", nullable = false)
     Instant updatedAt;
 
-    @Column(name = "completed_at")
-    Instant completedAt;
 }

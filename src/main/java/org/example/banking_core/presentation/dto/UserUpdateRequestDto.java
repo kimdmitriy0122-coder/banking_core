@@ -1,21 +1,22 @@
 package org.example.banking_core.presentation.dto;
 
-import jakarta.validation.constraints.NotNull;
-import org.example.banking_core.domain.type.UserType;
-import org.hibernate.validator.constraints.Length;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 public record UserUpdateRequestDto(
-        @NotNull
-        String username,
-        @NotNull
-        @Length(min = 10, max = 32)
-        String password,
-        @NotNull
-        UserType userType,
-        @NotNull
-        @Length(min = 1, max = 32)
+        @Pattern(
+                regexp = "^[A-Z]+[a-z]*$",
+                message = "Имя должно начинаться с заглавной буквы"
+        )
+        @Size(max = 32)
         String firstName,
-        @NotNull
-        @Length(min = 1, max = 50)
-        String lastName) {
-}
+
+        @Pattern(regexp = "^[A-Z]+[a-z]*$")
+        @Size(max = 50)
+        String lastName,
+
+        @Email
+        String email
+)
+{}

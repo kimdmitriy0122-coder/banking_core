@@ -4,6 +4,8 @@ import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.example.banking_core.domain.entity.User;
+import org.example.banking_core.domain.exception.InvalidUserStatusTransitionException;
+import org.example.banking_core.domain.exception.UserNotFoundException;
 import org.example.banking_core.domain.mapper.UserMapper;
 import org.example.banking_core.domain.repository.UserRepository;
 import org.example.banking_core.domain.service.transaction.UserServiceTransaction;
@@ -13,7 +15,6 @@ import org.example.banking_core.presentation.dto.UserUpdateRequestDto;
 import org.example.banking_core.presentation.dto.UserResponseDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -43,7 +44,7 @@ public class UserService {
     public UserResponseDto getUserById(UUID id) {
         User user = userRepository
                 .findById(id)
-                .orElseThrow();
+                .orElseThrow(() -> new UserNotFoundException("User not found"));
         return mapper.toUserResponseDto(user);
     }
 
@@ -52,11 +53,13 @@ public class UserService {
     }
 
     public UserResponseDto updateUser(UserUpdateRequestDto dto, UUID id){
-        return null;
+        User user = transaction.updateUser(id, dto);
+        return mapper.toUserResponseDto(user);
     }
 
-    public UserResponseDto changeStatusUser(UUID id, UserStatus status){
-        return null;
+    public void changeStatusUser(UUID id, UserStatus status){
+        if(status == null)
+            throw new InvalidUserStatusTransitionException("Status cannot be null");
+        transaction.changeStatusUser(id, status);
     }
-
 }
