@@ -86,7 +86,10 @@ public class Transaction {
 
     @Column(name = "document_number", nullable = false, updatable = false)
     Byte documentNumber;
-
+    /**
+     * ссылка на свою же запись для операции REVERSE - возврат денег в случае неудачной транзакции
+     * original - это айди записи, которую мы реверсим
+     * */
     @JoinColumn(name = "original_id", unique = true, updatable = false)
     @OneToOne(fetch = FetchType.LAZY)
     Transaction original;
