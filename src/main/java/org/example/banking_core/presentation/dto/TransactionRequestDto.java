@@ -12,20 +12,18 @@ public record TransactionRequestDto(
         UUID operationId,
         @NotBlank
         @Size(min = 20, max = 20)
-        @Pattern(regexp = "[^A-Za-z0-9]{20}$")
+        @Pattern(regexp = "^[A-Za-z0-9]{20}$")
         String accountANumber,
         @NotBlank
         @Size(min = 20, max = 20)
         @Pattern(regexp = "^[A-Za-z0-9]{20}$")
         String accountBNumber,
         @Positive
+                @NotNull
         BigDecimal amount,
         @NotNull
         CurrencyType currency,
         @NotNull
-        DirectionType direction,
-        @NotNull
-                @Pattern(regexp = "^0")
-        Byte documentNumber
+        DirectionType direction
 ) {
 }

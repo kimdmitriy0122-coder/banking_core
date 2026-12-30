@@ -29,7 +29,7 @@ import java.util.UUID;
 })
 @Getter
 @Setter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class Hold {
     @Id

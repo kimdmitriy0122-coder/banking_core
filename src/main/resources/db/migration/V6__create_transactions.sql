@@ -1,0 +1,31 @@
+CREATE TABLE transactions
+(
+    id                 UUID                        NOT NULL,
+    operation_id       UUID                        NOT NULL,
+    document_sequence  BIGINT                      NOT NULL,
+    account_a_number   VARCHAR(20)                 NOT NULL,
+    account_b_number   VARCHAR(20)                 NOT NULL,
+    amount             NUMERIC                     NOT NULL,
+    currency           VARCHAR(255)                NOT NULL,
+    direction          VARCHAR(255)                NOT NULL,
+    transaction_status VARCHAR(255)                NOT NULL,
+    created_at         TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at         TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    version            BIGINT,
+    document_number    SMALLINT                    NOT NULL,
+    original_id        UUID,
+    CONSTRAINT pk_transactions PRIMARY KEY (id),
+    CONSTRAINT fk_operation FOREIGN KEY (operation_id) REFERENCES operations(id),
+    CONSTRAINT fk_original FOREIGN KEY (original_id) REFERENCES transactions(id),
+    CONSTRAINT unq_operation_sequence_number UNIQUE ("operation_id", "document_sequence", "document_number"),
+    CONSTRAINT chk_currency CHECK ( currency ~ '^[A-Z]{3}$' ),
+    CONSTRAINT chk_document_sequence_positive CHECK ( document_sequence > 0 ),
+    CONSTRAINT chk_account_a_b_not_the_same CHECK ( account_a_number != account_b_number ),
+    CONSTRAINT chk_account_a_b_number_length CHECK ( LENGTH(account_a_number) = 20 AND LENGTH(account_b_number) = 20 ),
+    CONSTRAINT chk_amount_positive CHECK ( amount > 0 ),
+    CONSTRAINT chk_original_not_equal_to_reversed CHECK ( original_id != id ),
+    CONSTRAINT chk_document_number_is_not_zero CHECK ( document_number != 0 ),
+    CONSTRAINT chk_original_id CHECK ( (document_number < 0 AND original_id IS NOT NULL AND transaction_status = 'CONFIRMED') OR (document_number > 0 AND original_id IS NULL) ),
+    CONSTRAINT chk_amount_scale CHECK (amount = ROUND(amount, 2))
+
+);

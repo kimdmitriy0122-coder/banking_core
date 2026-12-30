@@ -23,7 +23,7 @@ import java.util.UUID;
         @CheckConstraint(name = "chk_human_first_name", constraint = "user_type = 'SERVICE' OR (first_name IS NOT NULL AND TRIM(first_name) != '')"),
         @CheckConstraint(name = "chk_human_last_name", constraint = "user_type = 'SERVICE' OR (last_name IS NOT NULL AND TRIM(last_name) != '')")
 })
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @Getter
 @Setter
@@ -38,12 +38,13 @@ public class User {
     @Column(nullable = false)
     String password;
 
-    @Column(name = "first_name")
+    @Column(name = "first_name", length = 30)
     String firstName;
 
-    @Column(name = "last_name")
+    @Column(name = "last_name", length = 30)
     String lastName;
 
+    @Column(length = 254)
     String email;
 
     @Version
@@ -57,12 +58,12 @@ public class User {
     @Column(name = "updated_at", nullable = false)
     Instant updatedAt;
 
-    @Column(name = "user_type", nullable = false)
+    @Column(name = "user_type", nullable = false, length = 30)
     @Enumerated(EnumType.STRING)
     UserType userType;
 
-    @Column(nullable = false)
+    @Column(nullable = false, name = "user_status", length = 30)
     @Enumerated(EnumType.STRING)
-    UserStatus status;
+    UserStatus userStatus = UserStatus.ACTIVE;
 
 }

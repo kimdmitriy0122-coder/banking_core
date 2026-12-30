@@ -25,12 +25,12 @@ import java.util.UUID;
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
 @RequiredArgsConstructor(access = AccessLevel.PROTECTED)
 public class UserService {
-    UserMapper mapper;
+    UserMapper userMapper;
     UserServiceTransaction transaction;
     UserRepository userRepository;
 
     public URI createNewUser(UserCreateDto dto) {
-        User user = mapper.toUser(dto);
+        User user = userMapper.toUser(dto);
         transaction.createUser(user);
         // 2. Формируем URI вида: http://localhost:8080/api/users/42
         URI location = ServletUriComponentsBuilder
@@ -45,16 +45,16 @@ public class UserService {
         User user = userRepository
                 .findById(id)
                 .orElseThrow(() -> new UserNotFoundException("User not found"));
-        return mapper.toUserResponseDto(user);
+        return userMapper.toUserResponseDto(user);
     }
 
     public Page<UserResponseDto> getUserList(int page, int size) {
-        return mapper.toPageUserResponseDto(userRepository.findAll(PageRequest.of(page, size)));
+        return userMapper.toPageUserResponseDto(userRepository.findAll(PageRequest.of(page, size)));
     }
 
     public UserResponseDto updateUser(UserUpdateRequestDto dto, UUID id){
         User user = transaction.updateUser(id, dto);
-        return mapper.toUserResponseDto(user);
+        return userMapper.toUserResponseDto(user);
     }
 
     public void changeStatusUser(UUID id, UserStatus status){

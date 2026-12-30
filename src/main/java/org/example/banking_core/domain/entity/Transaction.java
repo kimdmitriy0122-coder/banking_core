@@ -33,12 +33,12 @@ import java.util.UUID;
                         constraint = "LENGTH(account_a_number) = 20 AND LENGTH(account_b_number) = 20"),
                 @CheckConstraint(name = "chk_amount_positive", constraint = "amount > 0"),
                 @CheckConstraint(name = "chk_original_not_equal_to_reversed", constraint = "original_id != id"),
-                @CheckConstraint(name = "chk_document_number_is_not_null", constraint = "document_number != 0"),
+                @CheckConstraint(name = "chk_document_number_is_not_zero", constraint = "document_number != 0"),
                 @CheckConstraint(name = "chk_original_id", constraint = "(document_number < 0 AND original_id IS NOT NULL AND transaction_status = 'CONFIRMED') OR (document_number > 0 AND original_id IS NULL)")
         })
 @Getter
 @Setter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class Transaction {
     @Id

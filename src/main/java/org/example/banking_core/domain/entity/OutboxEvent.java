@@ -19,7 +19,7 @@ import java.util.UUID;
 @Table(name = "outbox_events")
 @Getter
 @Setter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class OutboxEvent {
     @Id

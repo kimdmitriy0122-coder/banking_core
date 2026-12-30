@@ -24,7 +24,7 @@ import java.util.UUID;
                 @CheckConstraint(name = "chk_account_number_length", constraint = "LENGTH(account_number) = 20")
         }
 )
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor
 @Getter
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -43,15 +43,15 @@ public class Account {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     Client client;
 
-    @Column(name = "account_type", nullable = false)
+    @Column(name = "account_type", nullable = false, length = 15)
     @Enumerated(EnumType.STRING)
     AccountType accountType;
 
-    @Column(name = "currency", nullable = false)
+    @Column(name = "currency", nullable = false, length = 3)
     @Enumerated(EnumType.STRING)
     CurrencyType currency;
 
-    @Column(name = "account_status", nullable = false)
+    @Column(name = "account_status", nullable = false, length = 100)
     @Enumerated(EnumType.STRING)
     AccountStatus status;
 

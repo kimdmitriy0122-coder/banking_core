@@ -59,18 +59,18 @@ public class UserServiceTransaction {
         User user = repository.findById(id).orElseThrow(() -> new UserNotFoundException(
                 "User not found: " + id
         ));
-        if(user.getStatus().equals(status)){
+        if(user.getUserStatus().equals(status)){
             throw new InvalidUserStatusTransitionException("new status is already in use");
-        } else if (user.getStatus().equals(UserStatus.DISABLED)) {
+        } else if (user.getUserStatus().equals(UserStatus.DISABLED)) {
             throw new InvalidUserStatusTransitionException("cannot change status because it is disabled");
         } else if (
-                (user.getStatus().equals(UserStatus.ACTIVE) && (
+                (user.getUserStatus().equals(UserStatus.ACTIVE) && (
                         status.equals(UserStatus.DISABLED) || status.equals(UserStatus.BLOCKED)))
                         ||
-                        (user.getStatus().equals(UserStatus.BLOCKED) && (
+                        (user.getUserStatus().equals(UserStatus.BLOCKED) && (
                                 status.equals(UserStatus.DISABLED) || status.equals(UserStatus.ACTIVE)))
         ){
-            user.setStatus(status);
+            user.setUserStatus(status);
             repository.saveAndFlush(user);
         }
         else {

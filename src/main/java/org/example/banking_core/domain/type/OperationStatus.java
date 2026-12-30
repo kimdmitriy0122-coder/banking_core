@@ -6,5 +6,5 @@ public enum OperationStatus {
     COMPLETED,
     FAILED,
     CANCELLED,
-    REVERSED,
+    REVERSED
 }

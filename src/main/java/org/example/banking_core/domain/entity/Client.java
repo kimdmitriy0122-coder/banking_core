@@ -16,7 +16,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "clients")
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor
 @Getter
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE)
@@ -25,11 +25,11 @@ public class Client {
     @GeneratedValue(strategy = GenerationType.UUID)
     UUID id;
 
-    @Column(name = "client_type", nullable = false)
+    @Column(name = "client_type", nullable = false, length = 30)
     @Enumerated(EnumType.STRING)
     ClientType clientType;
 
-    @Column(name = "client_status", nullable = false)
+    @Column(name = "client_status", nullable = false, length = 30)
     @Enumerated(EnumType.STRING)
     ClientStatus clientStatus;
 

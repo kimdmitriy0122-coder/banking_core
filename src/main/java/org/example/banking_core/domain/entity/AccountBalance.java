@@ -17,7 +17,7 @@ import java.util.UUID;
         @CheckConstraint(name = "chk_available_less_fact", constraint = "available_balance <= fact_balance")
 })
 @Entity
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@NoArgsConstructor
 @Getter
 @Setter
 @FieldDefaults(level = AccessLevel.PRIVATE)

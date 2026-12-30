@@ -13,4 +13,5 @@ import java.lang.annotation.Target;
 @Retention(value = RetentionPolicy.RUNTIME)
 public @interface UserTypeEnumCheck {
     String message() default "указанное значение не содержится в UserType";
+
 }
